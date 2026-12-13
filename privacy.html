@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metin Ayıkla – Gizlilik Politikası</title>
+<style>
+:root{--bg:#f2f3f7;--card:#fff;--text:#15171d;--muted:#6a6f7e;--accent:#0d9488;--border:#e1e4eb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1116;--card:#181b22;--text:#eceef3;--muted:#9298a8;--accent:#2dd4bf;--border:#2a2f3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 20px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:17px;margin:22px 0 6px}
+p,li{margin:6px 0}
+.muted{color:var(--muted);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+nav button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-l]{display:none}
+[data-l].on{display:block}
+</style>
+</head>
+<body>
+<main>
+<nav id="langs"></nav>
+<div class="card">
+
+<section data-l="tr">
+<h1>Gizlilik Politikası</h1>
+<p class="muted">Metin Ayıkla: Resimden Yazıya · Turquoise Studio Apps · Son güncelleme: 13 Aralık 2026</p>
+<p>Metin Ayıkla, bir resimdeki yazıyı kendi cihazınızda metne çeviren bir uygulamadır. Kişisel verilerinizi toplamaz, satmaz ve hiçbir sunucuya göndermez. Uygulamanın internet izni yoktur.</p>
+<h2>Resimler ve metinler</h2>
+<ul>
+<li>Seçtiğiniz ya da çektiğiniz resimdeki yazı, uygulamanın içinde gelen Google ML Kit metin tanıma modeliyle yalnızca cihazınızda okunur. Resim ve ayıklanan metin cihazdan çıkmaz.</li>
+<li>Uygulama resimlerinizi ya da metinleri kaydetmez. Kamerayla çektiğiniz fotoğraf, uygulamanın geçici önbelleğinde tutulur ve bir sonraki çekimde üzerine yazılır.</li>
+<li>Uygulamada hesap, reklam, analiz ya da takip aracı yoktur.</li>
+</ul>
+<h2>İzinler</h2>
+<p>Uygulama kamera ya da galeri izni istemez. Fotoğrafı telefonunuzun kendi kamera uygulaması çeker; galeriden yalnızca sizin seçtiğiniz resme, Android'in fotoğraf seçicisi aracılığıyla erişilir.</p>
+<h2>Paylaşım</h2>
+<p>"Kopyala" metni cihazınızın panosuna koyar. "Paylaş" ile gönderdiğinizde metin yalnızca sizin seçtiğiniz uygulamaya iletilir.</p>
+<h2>Verilerin silinmesi</h2>
+<p>Uygulama veri saklamadığı için silinecek bir kayıt yoktur. Uygulamayı kaldırdığınızda geçici önbellek de silinir.</p>
+<h2>Çocuklar</h2>
+<p>Uygulama çocuklardan bilerek kişisel veri toplamaz.</p>
+<h2>İletişim</h2>
+<p>Sorularınızı Google Play'deki uygulama sayfasında bulunan geliştirici e-posta adresine gönderebilirsiniz.</p>
+</section>
+
+<section data-l="en">
+<h1>Privacy Policy</h1>
+<p class="muted">Metin Ayıkla: Resimden Yazıya · Turquoise Studio Apps · Last updated: 13 December 2026</p>
+<p>Metin Ayıkla turns the text in an image into editable text on your own device. It does not collect, sell or send your personal data to any server. The app has no internet permission.</p>
+<h2>Images and text</h2>
+<ul>
+<li>The text in the image you pick or take is read only on your device, by the Google ML Kit text recognition model that ships inside the app. Neither the image nor the extracted text leaves the device.</li>
+<li>The app does not save your images or texts. A photo taken with the camera is kept in the app's temporary cache and overwritten by the next shot.</li>
+<li>The app has no account, ads, analytics or tracking tools.</li>
+</ul>
+<h2>Permissions</h2>
+<p>The app asks for no camera or gallery permission. Photos are taken by your phone's own camera app; from the gallery, only the image you choose is opened, through Android's photo picker.</p>
+<h2>Sharing</h2>
+<p>"Copy" puts the text on your device's clipboard. When you use "Share", the text goes only to the app you choose.</p>
+<h2>Deleting data</h2>
+<p>The app keeps no data, so there is nothing to delete. Uninstalling the app also removes its temporary cache.</p>
+<h2>Children</h2>
+<p>The app does not knowingly collect personal data from children.</p>
+<h2>Contact</h2>
+<p>Send questions to the developer email address shown on the app's Google Play page.</p>
+</section>
+
+</div>
+</main>
+<script>
+const L={tr:'Türkçe',en:'English'};
+const nav=document.getElementById('langs');
+function show(l){
+  document.querySelectorAll('[data-l]').forEach(s=>s.classList.toggle('on',s.dataset.l===l));
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===l));
+  document.documentElement.lang=l;document.title=document.querySelector(`[data-l="${l}"] h1`).textContent;
+}
+Object.entries(L).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.dataset.k=k;b.onclick=()=>{show(k);history.replaceState(null,'','#'+k)};nav.appendChild(b)});
+const want=(location.hash.slice(1)||'').toLowerCase();
+const pick=L[want]?want:((navigator.languages||[navigator.language||'en']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>L[x])||'en');
+show(pick);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1).toLowerCase();if(L[h])show(h)});
+</script>
+</body>
+</html>
